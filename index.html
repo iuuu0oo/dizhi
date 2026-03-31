@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>随机身份生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h1>随机身份生成器</h1>
+
+  <div class="card">
+    <button onclick="generate()">生成新身份</button>
+  </div>
+
+  <div class="card" id="result">
+    <div class="item"><div class="label">姓名</div><div class="value" id="name"></div></div>
+    <div class="item"><div class="label">性别</div><div class="value" id="gender"></div></div>
+    <div class="item"><div class="label">电话</div><div class="value" id="phone"></div></div>
+    <div class="item"><div class="label">邮箱</div><div class="value" id="email"></div></div>
+    <div class="item"><div class="label">地址</div><div class="value" id="address"></div></div>
+    <div class="item">
+      <button onclick="copyToClipboard()">复制全部信息</button>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <h3>地址定位</h3>
+    <div id="map"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

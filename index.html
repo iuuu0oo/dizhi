@@ -3,12 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>随机身份生成器</title>
-  <link rel="stylesheet" href="style.css">
+  <title>完整随机身份生成器</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.css">
+  <style>
+    body {font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#f5f6fb; margin:0; padding:20px;}
+    .container {max-width:600px; margin:0 auto;}
+    .card {background:#fff; border-radius:16px; padding:20px; margin-bottom:15px; box-shadow:0 4px 10px rgba(0,0,0,0.05);} 
+    h1 {text-align:center;}
+    button {width:100%; padding:14px; border:none; border-radius:12px; background:#5b6cff; color:#fff; font-size:16px; cursor:pointer;}
+    .item {margin:10px 0;}
+    .label {color:#888; font-size:14px;}
+    .value {font-size:16px; font-weight:500;}
+    .map-container {margin-top:20px; text-align:center;}
+    #map {width:100%; height:300px; border-radius:12px;}
+  </style>
 </head>
 <body>
 <div class="container">
-  <h1>随机身份生成器</h1>
+  <h1>完整随机身份生成器</h1>
 
   <div class="card">
     <button onclick="generate()">生成新身份</button>
@@ -32,6 +44,56 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/leaflet.js"></script>
-<script src="script.js"></script>
+<script>
+const firstNames = ["James","John","Robert","Michael","William","David","Richard","Joseph"];
+const lastNames = ["Smith","Johnson","Brown","Taylor","Anderson","Thomas"];
+const streets = ["Pinehurst Road","Main St","Oak Ave","Maple Dr","Cedar Lane","Elm Street","Washington Blvd"];
+const cities = ["New York","Los Angeles","Chicago","Houston","Plumsted Township","San Francisco"];
+const states = [
+  { name: "New Jersey", abbr: "NJ", zip: ["08514","07001","07302"] },
+  { name: "California", abbr: "CA", zip: ["90001","94102","90210"] },
+  { name: "Illinois", abbr: "IL", zip: ["60601","60007","62701"] },
+  { name: "Texas", abbr: "TX", zip: ["77001","73301","75001"] }
+];
+
+function random(arr){return arr[Math.floor(Math.random()*arr.length)]}
+
+function generateAddress(){
+  const street = random(streets);
+  const city = random(cities);
+  const state = random(states);
+  const zip = random(state.zip);
+  const number = Math.floor(100+Math.random()*899);
+  const completeAddress = `${number} ${street}, ${city}, ${state.name} ${state.abbr}, ${zip}`;
+  return completeAddress;
+}
+
+function generate(){
+  const gender = Math.random()>0.5?"男":"女";
+  const name = random(firstNames)+" "+random(lastNames);
+  const phone = "+1 "+Math.floor(200+Math.random()*700)+"-"+Math.floor(200+Math.random()*700)+"-"+Math.floor(1000+Math.random()*9000);
+  const email = name.replace(" ","").toLowerCase()+"@example.com";
+  const address = generateAddress();
+
+  document.getElementById("name").innerText = name;
+  document.getElementById("gender").innerText = gender;
+  document.getElementById("phone").innerText = phone;
+  document.getElementById("email").innerText = email;
+  document.getElementById("address").innerText = address;
+
+  loadMap(address);
+}
+
+function copyToClipboard(){
+  const resultText = `姓名: ${document.getElementById("name").innerText}\n性别: ${document.getElementById("gender").innerText}\n电话: ${document.getElementById("phone").innerText}\n邮箱: ${document.getElementById("email").innerText}\n地址: ${document.getElementById("address").innerText}`;
+  navigator.clipboard.writeText(resultText).then(()=>{alert("信息已复制！")});
+}
+
+function loadMap(address){
+  const map = L.map('map').setView([37.7749, -122.4194], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  L.marker([37.7749, -122.4194]).addTo(map).bindPopup(address).openPopup();
+}
+</script>
 </body>
 </html>
